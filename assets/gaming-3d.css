@@ -86,3 +86,6 @@ body{background:radial-gradient(ellipse at 82% 5%,rgba(30,91,173,.2),transparent
 @media(max-width:1080px){.nav{display:none}.mobile-nav{display:block;position:relative}.hero-grid{grid-template-columns:1fr;gap:30px}.hero-visual{width:100%;max-width:760px;margin:0 auto}.hero-copy{max-width:820px}.spotlight-grid{grid-template-columns:1fr}.spotlight-art{max-width:760px;width:100%;margin:auto}}
 @media(max-width:560px){.nav-row{height:70px}.brand img{width:178px}.hero{padding:50px 0 38px}.hero h1{font-size:clamp(2.7rem,13.5vw,3.85rem)}.hero-visual{min-height:0;aspect-ratio:1.18;border-radius:22px}.hero-visual:after{inset:7px;border-radius:16px}.visual-kicker{top:15px;left:16px;font-size:.55rem}.visual-footer{left:17px;right:17px;bottom:17px;align-items:flex-end}.visual-footer span{max-width:68%;font-size:.53rem;line-height:1.4}.trust-grid{padding:18px 0}.section{padding:60px 0}.category-card{min-height:194px;padding:22px}.spotlight-grid{padding:16px;border-radius:22px}.spotlight-copy h2{font-size:1.9rem}.spotlight-meta span{font-size:.68rem}.footer-grid{gap:24px}}
 @media(prefers-reduced-motion:reduce){.hero-visual,.hero-showcase{animation:none!important;transform:none!important}.hero-visual:before{animation:none!important}}
+
+/* Homepage hero becomes a clean text-led layout after removing the PG / 01 showcase. */
+.hero-grid{grid-template-columns:minmax(0,1fr)}
