@@ -18,6 +18,9 @@
   Link: </assets/g7-pro-research.css?v=20261128-performance>; rel=preload; as=style
   Link: </assets/brand/hero-showcase.svg?v=20261128-brand-refresh>; rel=preload; as=image
 
+/gaming-setup-combos
+  Link: </assets/gaming-3d.css?v=20261128-brand-refresh>; rel=preload; as=style
+
 /gaming-products
   Link: </assets/gaming-3d.css?v=20261128-brand-refresh>; rel=preload; as=style
 
