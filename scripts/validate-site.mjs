@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 const root=process.cwd(), errors=[];
 const read=p=>readFileSync(resolve(root,p),"utf8");
 const check=(ok,msg)=>{if(!ok)errors.push(msg);};
-const pages=["index.html","gaming-products.html","gamesir-g7-pro-research.html","guides.html",
+const pages=["index.html","gaming-products.html","gaming-setup-combos.html","gamesir-g7-pro-research.html","guides.html",
   "blog/index.html","blog/controller-stick-sensor-technology.html","blog/handheld-pc-usbc-docking.html","blog/vram-vs-ram-vs-storage.html","blog/streaming-microphone-basics.html","blog/understanding-game-latency.html",
   "guides/selecting-a-gaming-mouse.html",
   "guides/selecting-a-gaming-keyboard.html",
@@ -35,6 +35,11 @@ const policy=register.outbound_link_policy||{},tag=policy.associate_tag;
 check(/Discover Gaming Gear/.test(home),"Homepage title is not gaming focused");
 check(/gaming mice/i.test(home)&&/handheld PC/i.test(home)&&/sim racing/i.test(home),"Homepage missing restored gaming categories");
 check(/gaming-3d\.css/.test(home),"3D gaming stylesheet not loaded");
+const combos=read("gaming-setup-combos.html");
+check(/Gaming setup combos/.test(combos),"Setup combo page title missing");
+for(const topic of ["PC gaming starter combo","Console living-room combo","Handheld travel combo","Streaming creator combo"])check(combos.includes(topic),"Setup combo page missing: "+topic);
+check(/compatibility first/i.test(combos),"Setup combos must prioritize compatibility checks");
+check(!/amazon\.(?:com|[a-z.]+)\/(?:s\?k=|dp\/)|tag=progamefinds-20|\$[0-9]+/.test(combos),"Setup combos must not publish unverified retailer links, tracking tags or prices");
 check(/progamefinds-logo-horizontal\.svg/.test(home),"Brand logo asset not loaded");
 check((catalogue.match(/class="product-card"/g)||[]).length>=20,"Gaming product candidate catalogue has fewer than 20 cards");
 check(!/amazon\.(?:com|[a-z.]+)\/(?:s\?k=|dp\/)/i.test(catalogue),"Retail product-shopping links must remain disabled");
@@ -62,6 +67,7 @@ check(archiveData.affiliate_and_retail_policy.amazon_special_links===false&&arch
 check(!/amazon\.com\/(?:dp\/|s\?k=)|tag=progamefinds-20/i.test(archive),"Archive must not publish retailer product or affiliate links");
 check(read("sitemap.xml").includes("https://progamefinds.online/product-research-archive.html"),"Sitemap missing historical research archive");
 check(read("sitemap.xml").includes("https://progamefinds.online/gaming-products.html"),"Sitemap missing gaming catalogue");
+check(read("sitemap.xml").includes("https://progamefinds.online/gaming-setup-combos.html"),"Sitemap missing gaming setup combos");
 check(read("sitemap.xml").includes("https://progamefinds.online/guides.html"),"Sitemap missing public gaming guides index");
 for(const route of ["/gaming-mice.html","/gaming-keyboards.html","/gaming-headsets.html","/gaming-controllers.html","/gaming-chairs-desks.html","/gaming-room-setup.html"])check(read("_redirects").includes(route),"Legacy gaming route missing: "+route);
 check(/Sitemap: https:\/\/progamefinds\.online\/sitemap\.xml/.test(read("robots.txt")),"robots sitemap pointer missing");
