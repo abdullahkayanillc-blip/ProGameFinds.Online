@@ -1,0 +1,1 @@
+Add SEO and technical audit skill
