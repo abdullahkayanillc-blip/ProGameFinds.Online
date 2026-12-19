@@ -9,11 +9,12 @@ const required = [
   "seo-audit", "compliance-qa", "publishing-gate", "growth-analytics"
 ];
 const errors = [];
+const newline = String.fromCharCode(10);
 
 for (const file of ["AGENTS.md", "SOUL.md", "README.md"]) {
   try {
-    const content = await readFile(join(workspace, file), "utf8");
-    if (content.trim().length < 100) errors.push(`Workspace file is unexpectedly short: ${file}`);
+    const body = await readFile(join(workspace, file), "utf8");
+    if (body.trim().length < 100) errors.push(`Workspace file is unexpectedly short: ${file}`);
   } catch {
     errors.push(`Missing workspace file: ${file}`);
   }
@@ -22,15 +23,16 @@ for (const file of ["AGENTS.md", "SOUL.md", "README.md"]) {
 for (const name of required) {
   const path = join(workspace, "skills", name, "SKILL.md");
   try {
-    const content = await readFile(path, "utf8");
-    const frontmatter = content.match(/^---\\r?\\n([\\s\\S]*?)\\r?\\n---(?:\\r?\\n|$)/);
-    const metadata = frontmatter?.[1] ?? "";
-    const skillName = metadata.match(/^name:\\s*([a-z0-9-]+)\\s*$/m)?.[1];
-    const description = metadata.match(/^description:\\s*(.+)\\s*$/m)?.[1];
-    if (skillName !== name || !description || description.length < 20) {
+    const body = await readFile(path, "utf8");
+    const lines = body.split(newline);
+    const closing = lines.indexOf("---", 1);
+    const metadata = closing > 1 ? lines.slice(1, closing) : [];
+    const skillName = metadata.find(line => line.startsWith("name:"))?.slice(5).trim();
+    const description = metadata.find(line => line.startsWith("description:"))?.slice(12).trim();
+    if (lines[0] !== "---" || skillName !== name || !description || description.length < 20) {
       errors.push(`Invalid Agent Skill metadata: ${name}`);
     }
-    if (content.trim().length < 250) errors.push(`Skill instructions are unexpectedly short: ${name}`);
+    if (body.trim().length < 250) errors.push(`Skill instructions are unexpectedly short: ${name}`);
   } catch {
     errors.push(`Missing skill: ${name}`);
   }
