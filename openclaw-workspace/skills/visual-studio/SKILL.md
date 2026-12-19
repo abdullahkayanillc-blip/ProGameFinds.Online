@@ -1,0 +1,1 @@
+Add rights-aware visual production skill
