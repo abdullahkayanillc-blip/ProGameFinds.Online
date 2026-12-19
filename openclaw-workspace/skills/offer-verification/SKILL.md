@@ -1,0 +1,1 @@
+Add price and offer verification skill
