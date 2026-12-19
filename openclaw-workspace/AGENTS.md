@@ -1,0 +1,1 @@
+Connect ProGameFinds to OpenClaw workspace conventions
