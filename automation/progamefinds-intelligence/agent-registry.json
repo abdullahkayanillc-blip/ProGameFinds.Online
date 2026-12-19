@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "project": "ProGameFinds.Online",
+  "mode": "staging",
+  "defaults": {
+    "autonomous_research": true,
+    "autonomous_drafting": true,
+    "autonomous_validation": true,
+    "public_publishing": false,
+    "affiliate_link_creation": false,
+    "price_claims_without_approved_source": false,
+    "external_actions_require_approval": true
+  },
+  "agents": [
+    {
+      "id": "orchestrator",
+      "name": "Portfolio Orchestrator",
+      "status": "defined",
+      "responsibility": "Create daily plans, sequence tasks and produce status reports."
+    },
+    {
+      "id": "gaming_research",
+      "name": "Gaming Research",
+      "status": "defined",
+      "responsibility": "Prepare source-backed gaming topic briefs and identify search intent."
+    },
+    {
+      "id": "product_intelligence",
+      "name": "Product Intelligence",
+      "status": "defined",
+      "responsibility": "Track exact manufacturer models, variants, regions and evidence; never infer ASIN matches."
+    },
+    {
+      "id": "offer_verifier",
+      "name": "Offer Verifier",
+      "status": "defined",
+      "responsibility": "Only accept prices, availability and discounts from approved current sources."
+    },
+    {
+      "id": "content_studio",
+      "name": "Content Studio",
+      "status": "defined",
+      "responsibility": "Draft original explainers, buying guides and comparison outlines."
+    },
+    {
+      "id": "visual_studio",
+      "name": "Visual Studio",
+      "status": "defined",
+      "responsibility": "Prepare original visual briefs and rights-tracked asset manifests."
+    },
+    {
+      "id": "seo",
+      "name": "SEO Intelligence",
+      "status": "defined",
+      "responsibility": "Audit metadata, internal links, sitemap and structured data."
+    },
+    {
+      "id": "compliance_qa",
+      "name": "Compliance and QA",
+      "status": "defined",
+      "responsibility": "Check evidence, disclosures, copyright, broken links and publication gates."
+    },
+    {
+      "id": "publishing",
+      "name": "Publishing Coordinator",
+      "status": "defined",
+      "responsibility": "Prepare approved release bundles; production publishing remains disabled."
+    },
+    {
+      "id": "analytics",
+      "name": "Growth Analytics",
+      "status": "defined",
+      "responsibility": "Summarize available first-party metrics without inventing traffic or earnings."
+    }
+  ]
+}
