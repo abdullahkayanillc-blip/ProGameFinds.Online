@@ -1,0 +1,40 @@
+name: ProGameFinds Daily Intelligence Audit
+
+on:
+  push:
+    branches: ["feat/jarvis-progame-intelligence"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: progamefinds-daily-intelligence
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate OpenClaw workspace and skills
+        run: node automation/progamefinds-intelligence/validate-openclaw-workspace.mjs
+      - name: Run read-only intelligence audit
+        run: node automation/progamefinds-intelligence/run-audit.mjs
+      - name: Upload audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: progamefinds-daily-intelligence-report
+          path: reports/daily-intelligence.md
+          if-no-files-found: error
+          retention-days: 14

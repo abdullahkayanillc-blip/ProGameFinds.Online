@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "project": "ProGameFinds.Online",
+  "mode": "staging",
+  "defaults": {
+    "autonomous_research": true,
+    "autonomous_drafting": true,
+    "autonomous_validation": true,
+    "public_publishing": false,
+    "affiliate_link_creation": false,
+    "price_claims_without_approved_source": false,
+    "external_actions_require_approval": true
+  },
+  "agents": [
+    {
+      "id": "orchestrator",
+      "name": "Portfolio Orchestrator",
+      "status": "defined",
+      "responsibility": "Create daily plans, sequence tasks and produce status reports.",
+      "skill_path": "openclaw-workspace/skills/daily-orchestrator/SKILL.md"
+    },
+    {
+      "id": "gaming_research",
+      "name": "Gaming Research",
+      "status": "defined",
+      "responsibility": "Prepare source-backed gaming topic briefs and identify search intent.",
+      "skill_path": "openclaw-workspace/skills/gaming-research/SKILL.md"
+    },
+    {
+      "id": "product_intelligence",
+      "name": "Product Intelligence",
+      "status": "defined",
+      "responsibility": "Track exact manufacturer models, variants, regions and evidence; never infer ASIN matches.",
+      "skill_path": "openclaw-workspace/skills/product-evidence/SKILL.md"
+    },
+    {
+      "id": "offer_verifier",
+      "name": "Offer Verifier",
+      "status": "defined",
+      "responsibility": "Only accept prices, availability and discounts from approved current sources.",
+      "skill_path": "openclaw-workspace/skills/offer-verification/SKILL.md"
+    },
+    {
+      "id": "content_studio",
+      "name": "Content Studio",
+      "status": "defined",
+      "responsibility": "Draft original explainers, buying guides and comparison outlines.",
+      "skill_path": "openclaw-workspace/skills/content-studio/SKILL.md"
+    },
+    {
+      "id": "visual_studio",
+      "name": "Visual Studio",
+      "status": "defined",
+      "responsibility": "Prepare original visual briefs and rights-tracked asset manifests.",
+      "skill_path": "openclaw-workspace/skills/visual-studio/SKILL.md"
+    },
+    {
+      "id": "seo",
+      "name": "SEO Intelligence",
+      "status": "defined",
+      "responsibility": "Audit metadata, internal links, sitemap and structured data.",
+      "skill_path": "openclaw-workspace/skills/seo-audit/SKILL.md"
+    },
+    {
+      "id": "compliance_qa",
+      "name": "Compliance and QA",
+      "status": "defined",
+      "responsibility": "Check evidence, disclosures, copyright, broken links and publication gates.",
+      "skill_path": "openclaw-workspace/skills/compliance-qa/SKILL.md"
+    },
+    {
+      "id": "publishing",
+      "name": "Publishing Coordinator",
+      "status": "defined",
+      "responsibility": "Prepare approved release bundles; production publishing remains disabled.",
+      "skill_path": "openclaw-workspace/skills/publishing-gate/SKILL.md"
+    },
+    {
+      "id": "analytics",
+      "name": "Growth Analytics",
+      "status": "defined",
+      "responsibility": "Summarize available first-party metrics without inventing traffic or earnings.",
+      "skill_path": "openclaw-workspace/skills/growth-analytics/SKILL.md"
+    }
+  ],
+  "runtime": {
+    "compatible_workspace": "openclaw-workspace",
+    "runtime_project": "https://github.com/openclaw/openclaw",
+    "integration_status": "workspace_and_skills_committed_runtime_not_installed_or_connected",
+    "model_connection": "pending",
+    "gateway_connection": "pending",
+    "termux_arm32_installation": "not_assumed_supported"
+  }
+}
