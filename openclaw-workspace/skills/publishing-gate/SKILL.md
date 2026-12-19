@@ -1,0 +1,1 @@
+Add controlled publishing workflow skill
