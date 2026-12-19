@@ -27,6 +27,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - name: Validate OpenClaw workspace and skills
+        run: node automation/progamefinds-intelligence/validate-openclaw-workspace.mjs
       - name: Run read-only intelligence audit
         run: node automation/progamefinds-intelligence/run-audit.mjs
       - name: Upload audit report
