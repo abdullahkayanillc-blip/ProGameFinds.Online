@@ -1,0 +1,1 @@
+Document OpenClaw workspace integration
