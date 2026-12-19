@@ -1,6 +1,8 @@
 name: ProGameFinds Daily Intelligence Audit
 
 on:
+  push:
+    branches: ["feat/jarvis-progame-intelligence"]
   workflow_dispatch:
   schedule:
     - cron: "17 3 * * *"
